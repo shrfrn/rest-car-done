@@ -6,11 +6,13 @@ export const carService = {
 	remove,
 	save,
 }
+
 const PAGE_SIZE = 3
 const cars = readJsonFile('./data/car.json')
 
 function query(filterBy = {}) {
     let filteredCars = cars
+
 	if (filterBy.txt) {
 		const regExp = new RegExp(filterBy.txt, 'i')
 		filteredCars = filteredCars.filter(car => regExp.test(car.vendor))
@@ -45,16 +47,16 @@ function remove(carId) {
 }
 
 function save(car) {
-    console.log(car)
 	if (car._id) {
 		const idx = cars.findIndex(c => c._id === car._id)
 		if (idx === -1) return Promise.reject('Car not found')
-		cars[idx] = car
+		cars[idx] = { ...cars[idx], ...car }    // Patch
 	} else {
 		car._id = makeId()
 		cars.push(car)
 	}
-	return _saveCars().then(() => car)
+	return _saveCars()
+        .then(() => car)
 }
 
 function _saveCars() {

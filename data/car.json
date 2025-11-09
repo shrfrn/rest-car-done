@@ -17,7 +17,7 @@
   {
     "_id": "KKnno",
     "vendor": "fiak",
-    "speed": 2
+    "speed": 3
   },
   {
     "_id": "orGMS",
@@ -33,5 +33,10 @@
     "vendor": "subali",
     "speed": 8,
     "_id": "KS6Ol"
+  },
+  {
+    "vendor": "fiak",
+    "speed": 4,
+    "_id": "ZW70J"
   }
 ]

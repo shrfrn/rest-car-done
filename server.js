@@ -5,9 +5,11 @@ import { carService } from './services/car.service.js'
 import { loggerService } from './services/logger.service.js'
 
 const app = express()
+
 app.use(express.static('public'))
 app.use(cookieParser())
 app.use(express.json())
+
 app.set('query parser', 'extended')
 
 app.put('/api/car/:id', (req, res) => {
@@ -48,7 +50,6 @@ app.get('/api/car', (req, res) => {
 app.get('/api/car/:id', (req, res) => {
     const carId = req.params.id
 
-    console.log(req.cookies)
     const visitCount = +req.cookies.visitCount || 0
     res.cookie('visitCount', visitCount + 1)
 
@@ -70,16 +71,6 @@ app.delete('/api/car/:id', (req, res) => {
             res.status(404).send(err)
         })
 })
-
-app.get('/puki', (req, res) => {
-	res.send('Hello Puki')
-})
-
-app.get('/mama', (req, res) => {
-	res.send('Hello Mama Moo')
-})
-
-app.get('/nono', (req, res) => res.redirect('/mama'))
 
 const port = 3030
 app.listen(port, () => loggerService.info(`Server listening on port http://127.0.0.1:${port}/`))
