@@ -25,13 +25,10 @@ function remove(carId) {
 }
 
 function save(car) {
-    if (car._id) {
-        return axios.put(BASE_URL + `/${car._id}`, car)
-            .then(res => res.data)
-    } else {
-        return axios.post(BASE_URL, car)
-            .then(res => res.data)
-    }
+    const method = car._id ? 'put' : 'post'
+
+    return axios[method](BASE_URL + `/${car._id || ''}`, car)
+        .then(res => res.data)
 }
 
 function getEmptyCar(vendor = '', speed = '') {
