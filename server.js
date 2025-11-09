@@ -7,6 +7,7 @@ import { loggerService } from './services/logger.service.js'
 const app = express()
 app.use(express.static('public'))
 app.use(cookieParser())
+app.set('query parser', 'extended')
 
 app.get('/api/car/save', (req, res) => {
     const { id: _id, vendor, speed } = req.query
