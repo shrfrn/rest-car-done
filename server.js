@@ -19,7 +19,13 @@ app.get('/api/car/save', (req, res) => {
 })
 
 app.get('/api/car', (req, res) => {
-	carService.query()
+    const filterBy = {
+        txt: req.query.txt || '',
+        minSpeed: +req.query.minSpeed || 0,
+        paginationOn: req.query.paginationOn === 'true',
+        pageIdx: +req.query.pageIdx,
+    }
+	carService.query(filterBy)
         .then(cars => res.send(cars))
 })
 

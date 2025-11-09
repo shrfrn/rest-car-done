@@ -11,27 +11,8 @@ export const carService = {
 }
 
 function query(filterBy = {}) {
-    return axios.get(BASE_URL)
+    return axios.get(BASE_URL, { params: filterBy })
         .then(res => res.data)
-        .then(cars => {
-
-            if (filterBy.txt) {
-                const regExp = new RegExp(filterBy.txt, 'i')
-                cars = cars.filter(car => regExp.test(car.vendor))
-            }
-            
-            if (filterBy.minSpeed) {
-                cars = cars.filter(car => car.speed >= filterBy.minSpeed)
-            }
-
-            if (filterBy.paginationOn) {
-                const startIdx = filterBy.pageIdx * PAGE_SIZE
-                const endIdx = filterBy.pageIdx * PAGE_SIZE + PAGE_SIZE
-
-                cars = cars.slice(startIdx, endIdx)
-            }
-            return cars
-        })
 }
 
 function get(carId) {
