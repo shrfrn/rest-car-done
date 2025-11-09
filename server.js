@@ -7,11 +7,24 @@ import { loggerService } from './services/logger.service.js'
 const app = express()
 app.use(express.static('public'))
 app.use(cookieParser())
+app.use(express.json())
 app.set('query parser', 'extended')
 
-app.get('/api/car/save', (req, res) => {
-    const { id: _id, vendor, speed } = req.query
+app.put('/api/car/:id', (req, res) => {
+    const { _id, vendor, speed } = req.body
     const car = { _id, vendor, speed: +speed }
+
+    carService.save(car)
+        .then(car => res.send(car))
+        .catch(err => {
+            loggerService.error(err)
+            res.status(404).send(err)
+        })
+})
+
+app.post('/api/car', (req, res) => {
+    const { vendor, speed } = req.body
+    const car = { vendor, speed: +speed }
 
     carService.save(car)
         .then(car => res.send(car))
@@ -47,7 +60,7 @@ app.get('/api/car/:id', (req, res) => {
         })
 })
 
-app.get('/api/car/:id/remove', (req, res) => {
+app.delete('/api/car/:id', (req, res) => {
     const carId = req.params.id
 
     carService.remove(carId)

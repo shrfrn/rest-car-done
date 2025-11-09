@@ -21,17 +21,17 @@ function get(carId) {
 }
 
 function remove(carId) {
-    return axios.get(BASE_URL + '/' + carId + '/remove')
+    return axios.delete(BASE_URL + '/' + carId)
 }
 
 function save(car) {
-    const queryStr = '/save?' +
-        `vendor=${car.vendor}&` +
-        `speed=${car.speed}&` +
-        `id=${car._id || ''}`
-
-    return axios.get(BASE_URL + queryStr)
-        .then(res => res.data)
+    if (car._id) {
+        return axios.put(BASE_URL + `/${car._id}`, car)
+            .then(res => res.data)
+    } else {
+        return axios.post(BASE_URL, car)
+            .then(res => res.data)
+    }
 }
 
 function getEmptyCar(vendor = '', speed = '') {

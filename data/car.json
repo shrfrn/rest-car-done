@@ -2,7 +2,7 @@
   {
     "_id": "c102",
     "vendor": "fiak",
-    "speed": 5
+    "speed": 6
   },
   {
     "_id": "c103",
@@ -18,5 +18,15 @@
     "_id": "KKnno",
     "vendor": "fiak",
     "speed": 2
+  },
+  {
+    "_id": "orGMS",
+    "vendor": "fiak",
+    "speed": 4
+  },
+  {
+    "vendor": "audu",
+    "speed": 5,
+    "_id": "We8El"
   }
 ]

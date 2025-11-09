@@ -19,11 +19,11 @@ function query(filterBy = {}) {
 	if (filterBy.minSpeed) {
 		filteredCars = filteredCars.filter(car => car.speed >= filterBy.minSpeed)
 	}
-console.log('filterBy.paginationOn: ', filterBy.paginationOn)
-	if (filterBy.paginationOn) {
+
+    if (filterBy.paginationOn) {
 		const startIdx = filterBy.pageIdx * PAGE_SIZE
 		const endIdx = filterBy.pageIdx * PAGE_SIZE + PAGE_SIZE
-        console.log(startIdx, endIdx)
+        
 		filteredCars = filteredCars.slice(startIdx, endIdx)
 	}
 	return Promise.resolve(filteredCars)
@@ -45,6 +45,7 @@ function remove(carId) {
 }
 
 function save(car) {
+    console.log(car)
 	if (car._id) {
 		const idx = cars.findIndex(c => c._id === car._id)
 		if (idx === -1) return Promise.reject('Car not found')
