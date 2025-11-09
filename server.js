@@ -1,10 +1,12 @@
 import express from 'express'
+import cookieParser from 'cookie-parser'
 
 import { carService } from './services/car.service.js'
 import { loggerService } from './services/logger.service.js'
 
 const app = express()
 app.use(express.static('public'))
+app.use(cookieParser())
 
 app.get('/api/car/save', (req, res) => {
     const { id: _id, vendor, speed } = req.query
@@ -31,6 +33,11 @@ app.get('/api/car', (req, res) => {
 
 app.get('/api/car/:id', (req, res) => {
     const carId = req.params.id
+
+    console.log(req.cookies)
+    const visitCount = +req.cookies.visitCount || 0
+    res.cookie('visitCount', visitCount + 1)
+
     carService.getById(carId)
         .then(car => res.send(car))
         .catch(err => {
