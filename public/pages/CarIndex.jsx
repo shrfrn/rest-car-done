@@ -1,15 +1,17 @@
+import { debounce } from '../services/util.service.js'
+import { carService } from "../services/car.service.remote.js"
 import { CarFilter } from "../cmps/CarFilter.jsx"
 import { CarList } from "../cmps/CarList.jsx"
-import { carService } from "../services/car.service.remote.js"
 import { showErrorMsg, showSuccessMsg } from "../services/event-bus.service.js"
 
-const { useState, useEffect } = React
+const { useState, useEffect, useRef } = React
 const { Link } = ReactRouterDOM
 
 export function CarIndex() {
 
     const [cars, setCars] = useState(null)
     const [filterBy, setFilterBy] = useState(carService.getDefaultFilter())
+    const debouncedSetFilterBy = useRef(debounce(onSetFilterBy, 500)).current
 
     useEffect(() => {
         carService.query(filterBy)
@@ -37,7 +39,7 @@ export function CarIndex() {
     if (!cars) return <div>Loading...</div>
     return (
         <section className="car-index">
-            <CarFilter filterBy={filterBy} onSetFilterBy={onSetFilterBy} />
+            <CarFilter filterBy={filterBy} onSetFilterBy={debouncedSetFilterBy} />
             <Link to="/car/edit" >Add Car</Link> |
             <a href="/api/download-pdf">Download PDF</a>
             <CarList cars={cars} onRemoveCar={onRemoveCar} />

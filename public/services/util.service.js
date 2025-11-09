@@ -41,3 +41,18 @@ function loadFromStorage(key) {
     const data = localStorage.getItem(key)
     return (data) ? JSON.parse(data) : undefined
 }
+
+// util.service.js
+
+export function debounce(fn, delay){
+
+  let timer
+  return (...args) => {
+
+    // clear any pre-existing timer
+    if(timer) clearTimeout(timer)  
+ 
+    // call the function if time expires
+    timer = setTimeout(() => fn(...args), delay)
+  }
+}
